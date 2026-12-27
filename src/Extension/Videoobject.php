@@ -260,7 +260,7 @@ final class Videoobject extends CMSPlugin implements SubscriberInterface
         if (preg_match('/^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/i', $duration, $matches) === 1) {
             $hours   = isset($matches[1]) && $matches[1] !== '' ? (int) $matches[1] : 0;
             $minutes = isset($matches[2]) && $matches[2] !== '' ? (int) $matches[2] : 0;
-            $seconds = isset($matches[3]) && $matches[3] !== '' ? (int) $matches[3] : 0;
+            $seconds = isset($matches[3]) ? (int) $matches[3] : 0;
 
             if ($seconds > 59 || ($hours > 0 && $minutes > 59)) {
                 return '';
