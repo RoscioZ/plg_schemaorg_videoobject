@@ -74,7 +74,7 @@ jobs:
             mkdir -p /tmp/joomla-cms
             gh release download "$LATEST_J6" --repo joomla/joomla-cms --pattern "*Full_Package.zip" --dir /tmp
             unzip -q /tmp/*Full_Package.zip -d /tmp/joomla-cms
-            printf "<?php\ndefine('_JEXEC', 1);\ndefine('JPATH_BASE', '/tmp/joomla-cms');\ndefine('JPATH_ROOT', '/tmp/joomla-cms');\ndefine('JPATH_SITE', '/tmp/joomla-cms');\ndefine('JPATH_ADMINISTRATOR', '/tmp/joomla-cms/administrator');\n" > /tmp/phpstan-bootstrap.php
+            printf "<?php\ndefine('_JEXEC', 1);\ndefine('JPATH_BASE', '/tmp/joomla-cms');\ndefine('JPATH_ROOT', '/tmp/joomla-cms');\ndefine('JPATH_SITE', '/tmp/joomla-cms');\ndefine('JPATH_ADMINISTRATOR', '/tmp/joomla-cms/administrator');\ndefine('JPATH_PLUGINS', '/tmp/joomla-cms/plugins');\n" > /tmp/phpstan-bootstrap.php
             phpstan analyse -c phpstan.neon --memory-limit=1G --no-progress
           else
             echo "Nessun file phpstan.neon presente."
@@ -104,6 +104,34 @@ jobs:
             find . -type f -name '*.ini' -not -path './.git/*' -print0 |
               xargs -0 -r -n1 php -r '$res = @parse_ini_file($argv[1], false, INI_SCANNER_RAW); if ($res === false) { fwrite(STDERR, "File INI non valido: {$argv[1]}" . PHP_EOL); exit(1); }'
           fi
+
+      - name: Controllo coerenza manifest e file
+        if: matrix.php-version == '8.4'
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          php -r '
+          $manifests = array_values(array_filter(glob("*.xml") ?: [], fn($f) => ($x = @simplexml_load_file($f)) && $x->getName() === "extension"));
+          if (count($manifests) !== 1) { fwrite(STDERR, "Manifest XML non trovato nella root\n"); exit(1); }
+          $xml = simplexml_load_file($manifests[0]);
+          $updFiles = glob("updates/*.xml") ?: [];
+          if (count($updFiles) !== 1) { fwrite(STDERR, "File updates/*.xml non trovato\n"); exit(1); }
+          $upd = simplexml_load_file($updFiles[0]);
+          if (!$xml || !$upd) { exit(1); }
+          $v = trim((string) $xml->version);
+          foreach ($xml->files->folder as $d) { if (!is_dir(trim((string) $d))) { fwrite(STDERR, "Missing dir: $d\n"); exit(1); } }
+          foreach ($xml->files->filename as $f) { if (!is_file(trim((string) $f))) { fwrite(STDERR, "Missing file: $f\n"); exit(1); } }
+          $base = trim((string) ($xml->languages["folder"] ?? ""));
+          foreach ($xml->languages->language as $l) {
+              $p = $base !== "" ? "$base/" . trim((string) $l) : trim((string) $l);
+              if (!is_file($p)) { fwrite(STDERR, "Missing lang: $p\n"); exit(1); }
+          }
+          if ($v !== trim((string) $upd->update[0]->version)) { fwrite(STDERR, "Version mismatch\n"); exit(1); }
+          $repo = basename((string) getenv("GITHUB_REPOSITORY"));
+          if (!str_contains((string) $upd->update[0]->downloads->downloadurl, "v{$v}/{$repo}_v{$v}.zip")) { fwrite(STDERR, "URL mismatch\n"); exit(1); }
+          echo "OK {$manifests[0]} & {$updFiles[0]} (v$v)\n";
+          '
 
   joomla-release-monitor:
     name: Controllo nuove release Joomla! CMS
