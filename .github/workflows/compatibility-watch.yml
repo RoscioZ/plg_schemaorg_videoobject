@@ -15,9 +15,6 @@ permissions:
 
 jobs:
 
-  # --------------------------------------------------
-  # Controllo sintassi PHP, PHPCompatibility (8.1-8.5) e XML
-  # --------------------------------------------------
   php-and-xml-lint:
     name: Verifica PHP (${{ matrix.php-version }}), PHPCompatibility e XML
     runs-on: ubuntu-latest
@@ -32,7 +29,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup PHP ${{ matrix.php-version }}
         uses: shivammathur/setup-php@v2
@@ -59,6 +56,7 @@ jobs:
           set -euo pipefail
 
           if find . -type f -name '*.php' -not -path './.git/*' -print -quit | grep -q .; then
+            composer global config --no-plugins allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
             composer global require --dev phpcompatibility/php-compatibility dealerdirect/phpcodesniffer-composer-installer
             ~/.composer/vendor/bin/phpcs -p . --standard=PHPCompatibility --runtime-set testVersion 8.1-8.5 --extensions=php --ignore=*/.git/*
           else
@@ -81,9 +79,6 @@ jobs:
             echo "Nessun file XML presente al momento."
           fi
 
-  # --------------------------------------------------
-  # Monitoraggio nuove release Joomla! CMS
-  # --------------------------------------------------
   joomla-release-monitor:
     name: Controllo nuove release Joomla! CMS
     runs-on: ubuntu-latest
