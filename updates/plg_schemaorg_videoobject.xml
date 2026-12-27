@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<updates>
+    <update>
+        <name>Schema.org - VideoObject (plg_schemaorg_videoobject)</name>
+        <description>Plugin nativo Schema.org VideoObject per Joomla! 6 con supporto a durata ISO 8601, miniatura locale/esterna, creatorUrl e server di aggiornamento GitHub.</description>
+        <element>videoobject</element>
+        <type>plugin</type>
+        <folder>schemaorg</folder>
+        <client>site</client>
+        <version>1.0.2</version>
+        <infourl title="Schema.org - VideoObject">https://github.com/RoscioZ/plg_schemaorg_videoobject</infourl>
+        <downloads>
+            <downloadurl type="full" format="zip">https://github.com/RoscioZ/plg_schemaorg_videoobject/releases/download/v1.0.2/plg_schemaorg_videoobject_v1.0.2.zip</downloadurl>
+        </downloads>
+        <tags>
+            <tag>stable</tag>
+        </tags>
+        <maintainer>AlterJoomla!</maintainer>
+        <maintainerurl>https://alterjoomla.altervista.org</maintainerurl>
+        <targetplatform name="joomla" version="6.[0-9]" />
+        <php_minimum>8.1</php_minimum>
+    </update>
+</updates>
