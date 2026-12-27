@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+/**
+ * @package     Joomla.Plugin
+ * @subpackage  Schemaorg.Videoobject
+ *
+ * @copyright   Copyright (C) 2026 AlterJoomla. All rights reserved.
+ * @license     GNU General Public License version 2 or later; see LICENSE.txt
+ */
+-->
+<form>
+    <fields name="schema">
+        <fieldset name="schema">
+            <field
+                name="VideoObject"
+                type="subform"
+                label="PLG_SCHEMAORG_VIDEOOBJECT_FIELDSET_LABEL"
+                hiddenLabel="true"
+                showon="schemaType:VideoObject"
+            >
+                <form>
+                    <field
+                        name="@type"
+                        type="hidden"
+                        default="VideoObject"
+                    />
+                    <field
+                        name="name"
+                        type="text"
+                        label="PLG_SCHEMAORG_VIDEOOBJECT_NAME_LABEL"
+                        description="PLG_SCHEMAORG_VIDEOOBJECT_NAME_DESC"
+                        filter="string"
+                    />
+                    <field
+                        name="thumbnailUrl"
+                        type="media"
+                        label="PLG_SCHEMAORG_VIDEOOBJECT_THUMBNAIL_LABEL"
+                        description="PLG_SCHEMAORG_VIDEOOBJECT_THUMBNAIL_DESC"
+                    />
+                    <field
+                        name="thumbnailUrlExternal"
+                        type="url"
+                        label="PLG_SCHEMAORG_VIDEOOBJECT_THUMBNAIL_EXTERNAL_LABEL"
+                        description="PLG_SCHEMAORG_VIDEOOBJECT_THUMBNAIL_EXTERNAL_DESC"
+                        filter="url"
+                        validate="url"
+                        hint="https://i.ytimg.com/vi/VIDEO_ID/maxresdefault.jpg"
+                    />
+                    <field
+                        name="uploadDate"
+                        type="calendar"
+                        label="PLG_SCHEMAORG_VIDEOOBJECT_UPLOADDATE_LABEL"
+                        description="PLG_SCHEMAORG_VIDEOOBJECT_UPLOADDATE_DESC"
+                        format="%Y-%m-%d"
+                        filterformat="Y-m-d"
+                        showtime="false"
+                    />
+                    <field
+                        name="description"
+                        type="textarea"
+                        label="PLG_SCHEMAORG_VIDEOOBJECT_DESCRIPTION_LABEL"
+                        description="PLG_SCHEMAORG_VIDEOOBJECT_DESCRIPTION_DESC"
+                        filter="string"
+                        rows="3"
+                    />
+                    <field
+                        name="duration"
+                        type="text"
+                        label="PLG_SCHEMAORG_VIDEOOBJECT_DURATION_LABEL"
+                        description="PLG_SCHEMAORG_VIDEOOBJECT_DURATION_DESC"
+                        filter="string"
+                        hint="00:05:30"
+                    />
+                    <field
+                        name="contentUrl"
+                        type="url"
+                        label="PLG_SCHEMAORG_VIDEOOBJECT_CONTENTURL_LABEL"
+                        description="PLG_SCHEMAORG_VIDEOOBJECT_CONTENTURL_DESC"
+                        filter="url"
+                        validate="url"
+                    />
+                    <field
+                        name="embedUrl"
+                        type="url"
+                        label="PLG_SCHEMAORG_VIDEOOBJECT_EMBEDURL_LABEL"
+                        description="PLG_SCHEMAORG_VIDEOOBJECT_EMBEDURL_DESC"
+                        filter="url"
+                        validate="url"
+                    />
+                    <field
+                        name="creator"
+                        type="text"
+                        label="PLG_SCHEMAORG_VIDEOOBJECT_CREATOR_LABEL"
+                        description="PLG_SCHEMAORG_VIDEOOBJECT_CREATOR_DESC"
+                        filter="string"
+                        />
+                    <field
+                        name="creatorUrl"
+                        type="url"
+                        label="PLG_SCHEMAORG_VIDEOOBJECT_CREATORURL_LABEL"
+                        description="PLG_SCHEMAORG_VIDEOOBJECT_CREATORURL_DESC"
+                        filter="url"
+                        validate="url"
+                        hint="https://youtube.com"
+                        />
+                </form>
+            </field>
+        </fieldset>
+    </fields>
+</form>

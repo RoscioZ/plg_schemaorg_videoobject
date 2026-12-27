@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="schemaorg" method="upgrade">
+    <name>plg_schemaorg_videoobject</name>
+    <author>AlterJoomla</author>
+    <creationDate>2026-12</creationDate>
+    <copyright>(C) 2026 AlterJoomla. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <version>1.0.1</version>
+    <description>PLG_SCHEMAORG_VIDEOOBJECT_XML_DESCRIPTION</description>
+    <namespace path="src">AlterJoomla\Plugin\Schemaorg\Videoobject</namespace>
+    <files>
+        <folder plugin="videoobject">services</folder>
+        <folder>forms</folder>
+        <folder>language</folder>
+        <folder>src</folder>
+    </files>
+</extension>
