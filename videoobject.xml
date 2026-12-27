@@ -5,7 +5,9 @@
     <creationDate>2026-12</creationDate>
     <copyright>(C) 2026 AlterJoomla. All rights reserved.</copyright>
     <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
-    <version>1.0.1</version>
+    <authorEmail>alterjoomla@altervista.org</authorEmail>
+    <authorUrl>https://alterjoomla.altervista.org</authorUrl>
+    <version>1.0.2</version>
     <description>PLG_SCHEMAORG_VIDEOOBJECT_XML_DESCRIPTION</description>
     <namespace path="src">AlterJoomla\Plugin\Schemaorg\Videoobject</namespace>
     <files>
@@ -14,4 +16,13 @@
         <folder>language</folder>
         <folder>src</folder>
     </files>
+    <languages folder="language">
+        <language tag="it-IT">it-IT/plg_schemaorg_videoobject.ini</language>
+        <language tag="it-IT">it-IT/plg_schemaorg_videoobject.sys.ini</language>
+        <language tag="en-GB">en-GB/plg_schemaorg_videoobject.ini</language>
+        <language tag="en-GB">en-GB/plg_schemaorg_videoobject.sys.ini</language>
+    </languages>
+    <updateservers>
+        <server type="extension" priority="1" name="Schema.org VideoObject Updates">https://raw.githubusercontent.com/RoscioZ/plg_schemaorg_videoobject/main/updates/plg_schemaorg_videoobject.xml</server>
+    </updateservers>
 </extension>
