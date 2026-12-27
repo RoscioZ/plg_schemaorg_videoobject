@@ -12,6 +12,7 @@
         <downloads>
             <downloadurl type="full" format="zip">https://github.com/RoscioZ/plg_schemaorg_videoobject/releases/download/v1.0.2/plg_schemaorg_videoobject_v1.0.2.zip</downloadurl>
         </downloads>
+        <sha256>dd9ae069de72eb855776d4b1ae93c852eae5d5a36e2045df993eb77da15113d9</sha256>
         <tags>
             <tag>stable</tag>
         </tags>
